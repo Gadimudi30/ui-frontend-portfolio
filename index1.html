@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gadimudi Jyothi | Portfolio</title>
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a32;
+      --text: #e5e7eb;
+      --muted: #9aa4bf;
+      --accent: #4fd1c5;
+      --accent-2: #6366f1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #11183a, var(--bg));
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      background: rgba(11,16,32,0.7);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    header h1 {
+      font-size: 1.05rem;
+      letter-spacing: 0.6px;
+      font-weight: 600;
+    }
+
+    nav a {
+      margin-left: 26px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 95vh;
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      animation: heroReveal 1.2s ease forwards;
+    }
+
+    .hero h2 {
+      font-size: 3.2rem;
+      line-height: 1.2;
+    }
+
+    .hero span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      margin-top: 18px;
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+
+    @keyframes heroReveal {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* FLOATING SHAPES */
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(50px);
+      opacity: 0.4;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .shape.one {
+      width: 300px;
+      height: 300px;
+      background: var(--accent);
+      top: 10%;
+      right: 10%;
+    }
+
+    .shape.two {
+      width: 220px;
+      height: 220px;
+      background: var(--accent-2);
+      bottom: 15%;
+      left: 8%;
+      animation-delay: 3s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-30px); }
+    }
+
+    section {
+      padding: 100px 40px;
+      max-width: 1100px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 0.8s ease;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ABOUT */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .avatar {
+      aspect-ratio: 1/1;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 20px 60px rgba(79,209,197,0.3);
+    }
+
+    .facts {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .fact {
+      padding: 10px 16px;
+      background: var(--card);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* GALLERY */
+    .gallery {
+      columns: 3 250px;
+      column-gap: 22px;
+    }
+
+    .gallery img {
+      width: 100%;
+      margin-bottom: 22px;
+      border-radius: 18px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.04);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    }
+
+    /* CONTACT */
+    .contact {
+      background: linear-gradient(135deg, var(--card), #0f1530);
+      border-radius: 28px;
+      padding: 50px;
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h2 { font-size: 2.3rem; }
+      .about { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Gadimudi Jyothi</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="shape one"></div>
+  <div class="shape two"></div>
+
+  <div class="hero-content">
+    <h2>Designing <span>interactive</span><br>and meaningful interfaces</h2>
+    <p>I enjoy crafting clean UI experiences with subtle animations and strong visual clarity.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about">
+    <div class="avatar"></div>
+    <div>
+      <h3>About Me</h3>
+      <p>I like turning ideas into smooth digital experiences. I focus on layout, spacing, motion and usability while keeping designs simple and effective.</p>
+      <div class="facts">
+        <div class="fact">HTML • CSS • JavaScript</div>
+        <div class="fact">UI & Interaction Design</div>
+        <div class="fact">Learning React</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h3 style="margin-bottom:30px">Gallery</h3>
+  <div class="gallery">
+    <img src="https://picsum.photos/400/520?1">
+    <img src="https://picsum.photos/400/360?2">
+    <img src="https://picsum.photos/400/460?3">
+    <img src="https://picsum.photos/400/340?4">
+    <img src="https://picsum.photos/400/500?5">
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <h3>Let’s Connect</h3>
+    <p>Email: jyothigadimudi@email.com</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Gadimudi Jyothi
+</footer>
+
+<script>
+  const sections = document.querySelectorAll("section");
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+      }
+    });
+  }, { threshold: 0.2 });
+
+  sections.forEach(sec => observer.observe(sec));
+</script>
+
+</body>
+</html>
